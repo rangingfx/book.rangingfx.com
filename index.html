@@ -1,0 +1,1218 @@
+<!--
+  RanginGFX Booking - Production Static Site
+  Author: Copilot
+  Deploy: book.rangingfx.com (GitHub Pages)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Premium Digital Experience | RanginGFX</title>
+  <meta name="description" content="Book a premium consultation with RanginGFX: strategy-first branding, UI/UX, web & e-commerce development, SEO, cloud infrastructure. Scale your brand like the best.">
+  <meta name="keywords" content="RanginGFX, Branding, UI/UX, Web Development, SaaS, Shopify, WordPress, SEO, Digital Agency, Booking">
+  <meta name="author" content="RanginGFX">
+  <meta property="og:title" content="Book Your Premium Digital Experience | RanginGFX">
+  <meta property="og:description" content="Strategy-first branding, development & digital solutions for SaaS, startups & e-commerce.">
+  <meta property="og:url" content="https://book.rangingfx.com">
+  <meta property="og:site_name" content="RanginGFX Booking">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0B0F19">
+  <link rel="icon" href="https://rangingfx.com/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Space+Grotesk:wght@700&display=swap">
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --bg-glass: rgba(17, 21, 36, 0.83);
+      --primary: #3B82F6;
+      --gradient-1: #7C3AED;
+      --gradient-2: #06B6D4;
+      --text: #E5E7EB;
+      --muted: #94A3B8;
+      --card: #161C2F;
+      --border: rgba(59,130,246,0.25);
+      --shadow: 0 4px 32px 0 rgba(12,17,27,0.36);
+      --glass: rgba(21,27,42,0.52);
+    }
+    html, body {
+      margin: 0;padding: 0;box-sizing: border-box;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Space Grotesk', Arial, sans-serif;
+      font-size: 18px;
+      scroll-behavior: smooth;
+      height: 100%;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    .gradient-bg {
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      inset: 0;
+      min-width: 100vw; min-height: 100vh;
+      background: radial-gradient(ellipse 80% 90% at 50% 0%, var(--gradient-1) 15%, transparent 100%),
+                  linear-gradient(120deg, var(--gradient-1) 0%, var(--gradient-2) 87%);
+      opacity: 0.15;
+      animation: bg-float 12s ease-in-out infinite alternate;
+    }
+    @keyframes bg-float {
+      0% { filter: blur(60px);}
+      100% { filter: blur(100px);}
+    }
+    /* Scroll Progress Bar */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0;
+      background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2));
+      z-index: 1000; transition: width 0.2s;
+      border-radius:2px;
+    }
+    /* NAVBAR */
+    nav {
+      position: sticky; top: 0; left: 0; z-index: 900;
+      width: 100%;
+      background: rgba(14,18,29, 0.62);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 16px 0 rgba(29,35,44,0.10);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.75rem 3vw 0.75rem 3vw;
+      transition: background 0.5s;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 9px;
+      font-weight: 900; font-size: 1.35rem; color: var(--gradient-1);
+      letter-spacing: -2px;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+    }
+    .nav-logo svg {
+      width: 32px; height: 32px;
+      filter: drop-shadow(0 2px 6px var(--gradient-2));
+    }
+    .nav-links {
+      display: flex; gap: 2.2rem; align-items: center;
+    }
+    .nav-links a {
+      color: var(--text); text-decoration: none;
+      font-weight: 600; font-size: 1.02rem; letter-spacing: 0.01em;
+      opacity: 0.9; border-radius: 4px;
+      padding: 0.33rem 0.7rem;
+      transition: background 0.13s, color 0.13s;
+      position: relative;
+    }
+    .nav-links a.active,
+    .nav-links a:hover {
+      background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2));
+      color: #fff;
+      opacity: 1;
+      box-shadow: 0 2px 10px 0 var(--border);
+      text-shadow: 0 0 6px var(--gradient-2);
+    }
+    /* Hamburger */
+    .nav-hamburger {
+      display: none; flex-direction: column; cursor: pointer; gap: 5px;
+      margin-left: 2rem;
+    }
+    .nav-hamburger span {
+      display: block; width: 28px; height: 3px;
+      background: var(--text); border-radius: 4px;
+      transition: all 0.22s;
+    }
+    @media (max-width: 1030px) {
+      nav {padding: 0.75rem 1vw;}
+      .nav-links {gap: 1.23rem;}
+    }
+    @media (max-width: 795px) {
+      .nav-links {
+        position: fixed; top: 0; right: -115vw; z-index: 2950;
+        background: rgba(11,15,25,0.95);
+        height: 100vh; width: 81vw;
+        flex-direction: column; align-items: start;
+        justify-content: start; padding: 3.4rem 2.1rem 2rem 2.2rem;
+        gap: 2.3rem;
+        box-shadow: -8px 0 36px 0 rgba(51,59,88,0.17);
+        transition: right 0.23s cubic-bezier(.61,.16,.33,1);
+      }
+      .nav-links.open { right: 0;}
+      .nav-hamburger {display: flex;}
+    }
+    /* HERO SECTION */
+    header {
+      position: relative;
+      z-index: 3;
+      padding: 4.6rem 0 2.3rem 0;
+      min-height: 82svh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .hero-bg-glow {
+      position: absolute;
+      left: 50%; transform: translateX(-50%);
+      top: 0; width: 800px; height: 800px; pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(circle, #2760EA33 20%, transparent 92%);
+      opacity: 0.67;
+      filter: blur(70px);
+      animation: hero-float 11s ease-in-out infinite alternate;
+    }
+    @keyframes hero-float {
+      0% { transform: translate(-50%,0) scale(1);}
+      100% { transform: translate(-50%,-20px) scale(1.08);}
+    }
+    .hero-glass {
+      margin-top: 1.5rem;
+      background: linear-gradient(110deg, #191f2d 70%, #232b41 100%);
+      background-blend-mode: overlay;
+      box-shadow: 0 2px 38px 0 rgba(36,46,68,0.33);
+      border-radius: 2.2rem;
+      padding: 2.65rem 2.3rem 2.8rem 2.3rem;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 2.2rem;
+      position: relative;
+      max-width: 610px;
+      border: 1.5px solid rgba(126,143,193,0.11);
+      z-index: 3;
+      overflow: hidden;
+      animation: fadeIn 1.2s cubic-bezier(.7,.6,.3,1.05);
+    }
+    @media (max-width: 670px) {
+      .hero-glass {padding: 1.7rem 1.2rem; border-radius: 1.15rem;}
+    }
+    .hero-premium-badge {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 1.13rem; color: var(--primary);
+      font-weight: 700; background: rgba(46,53,91,0.21);
+      border-radius: 2.3em;
+      padding: 0.33em 1em; letter-spacing: 0.02em;
+      box-shadow: 0 2px 10px 0 rgba(34,167,240, 0.09);
+      border: 1.2px solid rgba(135,169,255,0.14);
+      white-space: nowrap; text-shadow: 0 1px 6px var(--gradient-2, #06B6D4, 0.09);
+      backdrop-filter: blur(2px);
+      margin: 0 auto .7rem auto;
+      width: fit-content;
+      opacity: 0.95;
+    }
+    .hero-premium-badge svg {
+      width: 22px; height: 22px;
+      vertical-align: middle;
+      filter: drop-shadow(0 1px 3px var(--gradient-1));
+    }
+    .hero-heading {
+      font-size: clamp(2.15rem, 6vw, 3.45rem);
+      font-family: 'Space Grotesk', 'Inter', Arial, sans-serif;
+      font-weight: 900;
+      background: linear-gradient(92deg, var(--gradient-1), var(--gradient-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing:-2px;
+      margin: 0 0 .8rem 0;
+      animation: fadeInUp 0.72s 0.4s backwards cubic-bezier(.7,.6,.3,1.05);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(48px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .hero-subheading {
+      color: var(--muted);
+      font-size: 1.26rem;
+      font-weight: 600;
+      margin-bottom: 2.05rem;
+      letter-spacing: 0.01em;
+      animation: fadeIn 1.1s 0.8s backwards cubic-bezier(.7,.6,.3,1.05);
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    .hero-cta-row {
+      display: flex; gap: 1.4rem; justify-content: center; flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: none;
+      outline: none;
+      font-size: 1.07rem;
+      font-weight: 700;
+      padding: 0.74em 2.1em;
+      border-radius: 2em;
+      box-shadow: 0 2px 17px 0 rgba(34,167,240,0.075);
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(95deg, var(--gradient-1), var(--gradient-2));
+      letter-spacing: 0.02em;
+      transition: transform 0.13s, background 0.24s;
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .btn:hover, .btn:focus {
+      transform: translateY(-2px) scale(1.057);
+      background: linear-gradient(-95deg, var(--gradient-2), var(--gradient-1));
+      text-shadow: 0 0 15px var(--gradient-2, #09dee4, 0.33);
+    }
+    /* Smooth Scroll Indicator */
+    .scroll-indicator {
+      margin: 3.2rem auto 0 auto;
+      width:40px; height:50px;
+      position:relative; display:flex; justify-content:center; align-items:center; z-index:3;
+    }
+    .scroll-indicator .mouse {
+      width:24px; height:38px;
+      border:2.5px solid var(--muted);
+      border-radius:20px;
+      opacity:0.87;
+      background: rgba(47,54,78,0.17);
+      position:relative;
+    }
+    .scroll-indicator .scroll-dot {
+      position:absolute; top:9px; left:50%; transform:translateX(-50%);
+      width:6.7px; height:6.7px; border-radius:50%; background: var(--primary);
+      animation: scroll-dot-bounce 1.3s infinite cubic-bezier(0.27,0.97,0.46,1.02);
+    }
+    @keyframes scroll-dot-bounce {
+      0% { opacity:0.9; top:12px;}
+      40% { opacity:1;}
+      60% { top:22px;}
+      100% { opacity:0.6; top:12px;}
+    }
+    .hero-stats-row {
+      margin:2.7rem 0 0 0;
+      display: flex; gap:2.3rem; justify-content: center; flex-wrap:wrap;
+      opacity:0.97;
+    }
+    .hero-stat {
+      display:flex; flex-direction:column; align-items:center;
+      color: var(--text);
+      font-size: 1.12rem; font-weight:700;
+      background: rgba(20,25,40,0.71);
+      border-radius:1.6em;
+      padding: 0.71em 1.6em 0.51em 1.6em;
+      margin-bottom:1.1rem;
+      border: 1.1px solid var(--border);
+      box-shadow: 0 1.5px 14px 0 rgba(59,130,246,0.035);
+      text-shadow: 0 0 7px rgba(63,122,246,0.10);
+    }
+    .hero-stat > .count {
+      font-size:1.6em; font-family:'Space Grotesk',sans-serif;
+      background:linear-gradient(90deg,var(--gradient-1),var(--gradient-2));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      margin-bottom:0.05em;
+      filter:drop-shadow(0 0 10px var(--gradient-2, #06B6D4, .09));
+      letter-spacing:-1px;
+      font-weight:900;
+    }
+    .hero-trust-bar {
+      margin-top:1.8rem; font-size:1.1em; font-weight:600;
+      color:rgba(100,210,255,.82);
+      letter-spacing:0.015em;
+      display:flex; align-items:center; gap:0.9em; justify-content:center;
+    }
+    .hero-trust-bar svg {
+      height:22px;width:22px;flex-shrink:0;
+      stroke: #14FF95;
+      filter: drop-shadow(0 1px 3px #04dbb3c3);
+      opacity:0.93;
+    }
+    /* SECTION LAYOUT */
+    main {
+      z-index: 2;
+      position: relative;
+      width: 100%;
+      margin: 0 auto;
+      padding-bottom: 0.2rem;
+    }
+    section {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 3.5rem 2vw 0 2vw;
+      position: relative;
+      z-index: 4;
+    }
+    @media (max-width:700px) {
+      section {padding:2.3rem 2vw 1.5rem 2vw;}
+    }
+
+    /* SERVICE CARDS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.1rem;
+      margin-top: 1.8rem;
+    }
+    .service-card {
+      background: rgba(22,28,50,0.93);
+      border-radius: 1.3em;
+      border: 1.3px solid var(--border);
+      box-shadow: 0 2px 28px 0 rgba(60, 81, 120, 0.07);
+      position: relative;
+      padding: 2.1em 1.3em 1.4em 1.3em;
+      display: flex;
+      flex-direction: column;
+      gap: 1.08em;
+      transition: transform 0.17s, box-shadow 0.18s, border 0.22s;
+      min-height: 245px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .service-card:hover, .service-card:focus {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 3px 38px 0 var(--gradient-2, #06B6D4, 0.21);
+      border: 1.3px solid var(--primary);
+      z-index:2;
+    }
+    .service-icon {
+      font-size: 2.1em;
+      display: block;
+      width: 36px; height: 36px;
+      background: linear-gradient(82deg,var(--gradient-1),var(--gradient-2));
+      border-radius: 1em;
+      padding: 0.44em;
+      margin-bottom: 0.59em;
+      color: #fff;
+      box-shadow: 0 2px 8px 0 rgba(66,135,244,.11);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .service-title {
+      font-size: 1.12em; font-weight: 700; color: var(--primary);
+      margin-bottom: 0.17em;
+    }
+    .service-desc {
+      color: var(--muted); font-size: 1em; font-weight: 500; line-height: 1.35;
+      margin-bottom: 0.5em;
+    }
+    .service-btn {
+      margin-top: auto;
+      align-self: flex-start;
+      font-size: 1rem;
+      font-weight: 700;
+      background: transparent;
+      padding: 0.33em 1.25em;
+      border-radius: 2em;
+      border: 1.5px solid var(--gradient-1);
+      color: var(--gradient-2, #06B6D4);
+      transition: background 0.17s, color 0.13s, border 0.23s;
+      cursor: pointer;
+    }
+    .service-card:hover .service-btn {
+      background: linear-gradient(94deg, var(--gradient-1), var(--gradient-2));
+      border-color: var(--gradient-2); color:#fff; box-shadow:0 1.5px 10px var(--gradient-2, #06B6D4,0.11);
+    }
+    /* BOOKING FORM */
+    .booking-form-section {
+      max-width: 720px;
+      margin: 3rem auto 0 auto;
+      padding: 2rem 1vw 2.5rem 1vw;
+      background: linear-gradient(111deg, rgba(31,37,55,0.82) 80%, rgba(29,33,44,0.89) 100%);
+      border-radius: 2.1rem;
+      border: 1.8px solid var(--border);
+      box-shadow: 0 6px 36px 0 rgba(20,67,140,0.10);
+      display: flex; flex-direction: column; align-items: center;
+      z-index: 14;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      margin-bottom:3.2rem
+    }
+    .booking-form-title {
+      font-size: 1.5rem; font-weight: 800;
+      margin-bottom: 1.35rem; color:var(--gradient-1);
+      background: linear-gradient(87deg, var(--gradient-1), var(--gradient-2));-webkit-background-clip: text;-webkit-text-fill-color:transparent;
+      background-clip:text;
+      letter-spacing: -1.2px;
+    }
+    form.booking-form {
+      width: 100%;
+      display: flex; flex-direction: column; gap: 1.15rem;
+      align-items: stretch;
+    }
+    .form-row {
+      display: flex; flex-wrap: wrap; gap: 1.3em;
+    }
+    .form-group {
+      flex: 1 1 200px;
+      display: flex; flex-direction: column; gap: 0.5em;
+      min-width: 47%;
+      position:relative;
+    }
+    .form-group-full {flex:100%;}
+    label {
+      font-size: 0.99rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.24em;
+    }
+    input, select, textarea {
+      border-radius: 1.21em;
+      border: none;
+      outline: none;
+      padding: 0.92em 1.10em;
+      font-size: 1.08em;
+      background: rgba(24,37,72,0.93);
+      color: var(--text);
+      font-weight:600;
+      transition: background 0.17s, box-shadow 0.18s;
+      border: 1.22px solid rgba(128,164,219,0.08);
+      box-shadow: 0 1.5px 9px 0 rgba(47,77,180,0.04);
+      margin-bottom:0.1em;
+    }
+    input:focus, select:focus, textarea:focus {
+      background: rgba(47,57,98,0.96);
+      box-shadow: 0 2px 18px var(--gradient-2, #09dee4,0.11), 0 1.5px 7px 0 rgba(44,47,90,0.1);
+      border-color: var(--primary);
+    }
+    textarea {
+      min-height: 85px; max-height: 260px; resize: vertical;
+    }
+    .form-btn {
+      margin-top: 1.13em;
+      min-width: 37%;
+      align-self: center;
+      font-size: 1.17em;
+      padding: 0.63em 2.2em;
+      font-weight: 800;
+      background: linear-gradient(90deg,var(--gradient-1),var(--gradient-2));
+      border-radius: 2.6em;
+      color: var(--text);
+      border:none; cursor:pointer;
+      box-shadow: 0 2.5px 18px 0 rgba(60, 81, 220, 0.13);
+      transition: background 0.18s, transform 0.16s;
+    }
+    .form-btn:hover, .form-btn:focus {
+      background: linear-gradient(90deg,var(--gradient-2),var(--gradient-1));
+      transform: translateY(-2.6px) scale(1.03);
+      color: #fff;
+      text-shadow: 0 0 9px var(--gradient-2, #09dee4, 0.27);
+    }
+    .booking-form-note {
+      text-align: center; margin-top: 0.76em; color: var(--muted); font-size: .97em; font-weight:600;
+    }
+    @media (max-width: 650px) {
+      .booking-form-section {padding: 1.17rem 0.14rem 1.4rem 0.14rem; border-radius: 1.1rem;}
+      form.booking-form .form-row {flex-direction: column;gap:0.6em;}
+      .form-group {min-width: 100%;}
+    }
+    /* Booking Success Animation */
+    .form-success {
+      background: 
+        linear-gradient(60deg, #14ff95 35%, #3B82F6 100%);
+      color: #fff;
+      font-weight: 800;
+      border-radius: 2em;
+      text-align: center;
+      margin: 0; padding: 1.7em 1em;
+      animation: fadeIn 1.1s cubic-bezier(.7,.6,.3,1.05);
+    }
+    /* PROCESS CARDS */
+    .process-row {
+      display: flex;
+      gap: 2.2rem; margin-top: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .process-step {
+      flex: 1 1 180px;
+      background: rgba(16,19,32,0.93);
+      border-radius: 1em;
+      padding: 2.2em 1em 1.7em 1em;
+      position: relative;
+      border: 1.17px solid rgba(101,135,209,0.09);
+      min-width: 225px; max-width: 290px;
+      text-align:center;
+      transition: box-shadow 0.17s, transform 0.15s;
+      z-index: 3;
+      margin-bottom:1.15em;
+      box-shadow:0 3px 28px 0 rgba(31,45,67,0.13);
+    }
+    .process-step:hover {
+      box-shadow: 0 2.5px 26px 0 var(--gradient-2, #06B6D4, 0.16);
+      border-color: var(--primary);
+      transform: translateY(-6px) scale(1.034);
+    }
+    .process-icon {
+      display: flex;align-items: center; justify-content:center;
+      background:linear-gradient(90deg,var(--gradient-2),var(--gradient-1));
+      color: #fff;
+      border-radius: 1.8em;
+      width: 45px; height: 45px;
+      margin: 0 auto 0.6em auto;
+      font-size:1.3em;
+      box-shadow: 0 2px 9px 0 rgba(119,58,237,0.15);
+    }
+    .process-title { font-size: 1.09em; font-weight: 700; color: var(--primary);}
+    .process-desc {color: var(--muted); font-size: .99em;}
+    /* Connecting lines */
+    .process-connector {
+      position: absolute; top: 23px; right: -45px; width: 50px; height: 3px; z-index: 1;
+      background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2));
+      border-radius: 2em;
+      opacity:0.46;
+      display:block;
+    }
+    @media (max-width: 1080px) {
+      .process-row {gap:1.23rem;}
+      .process-step {min-width:170px;}
+      .process-connector {display:none;}
+    }
+    /* TESTIMONIALS */
+    .testimonials-row {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:2.1rem; margin-top:1.3rem;
+    }
+    .testimonial-card {
+      background: rgba(21,27,41, 0.93);
+      border-radius:1.4em;
+      border:1.3px solid rgba(98,122,203,0.11);
+      box-shadow:0 3px 28px 0 rgba(61,43,113,0.11);
+      padding:2.13em 1.3em 1.5em 1.3em;
+      display:flex; flex-direction:column; gap:0.81em; 
+      min-height:190px;
+      position:relative;
+      transition: transform 0.17s, box-shadow 0.17s;
+    }
+    .testimonial-card:hover, .testimonial-card:focus {
+      transform: translateY(-6px) scale(1.034);
+      box-shadow: 0 1.5px 30px 0 var(--gradient-2, #06B6D4, 0.13);
+      border-color: var(--primary);
+    }
+    .testimonial-avatar {
+      width:2.2em; height:2.2em; border-radius:2em; object-fit:cover;
+      border:2.2px solid var(--gradient-1);
+      box-shadow:0 1px 8px 0 rgba(126,40,237,0.15);
+      margin-bottom:.24em;
+    }
+    .testimonial-content { font-size:1.05em; letter-spacing:0.01em; color:var(--text); font-weight:600;}
+    .testimonial-client {
+      color: var(--muted); font-size:.95em; font-weight:700; margin-top:0.12em; text-align:right;
+    }
+    /* PRICING CARDS */
+    .pricing-row {
+      display: flex; gap: 2.15rem; margin-top:2rem; justify-content:center; flex-wrap:wrap;
+    }
+    .pricing-card {
+      background:linear-gradient(120deg,rgba(32,36,63,0.96) 86%,rgba(30,37,69,0.93));
+      border-radius: 1.5em; position:relative;
+      border: 1.5px solid var(--border);
+      box-shadow:0 5px 29px 0 rgba(72,178,210,0.10);
+      min-width: 230px; max-width:330px;
+      padding:2.1em 1.2em 2.4em 1.2em;
+      display:flex; flex-direction:column;gap:1.07em;
+      align-items: center; z-index:8;
+      transition: transform 0.17s, box-shadow 0.18s, border 0.22s;
+    }
+    .pricing-card:hover, .pricing-card:focus {
+      box-shadow: 0 1.5px 33px 0 var(--gradient-2,#06B6D4, 0.13);
+      border-color: var(--primary);
+      transform: translateY(-6px) scale(1.037);
+    }
+    .pricing-title {
+      font-weight: 900; letter-spacing:-0.5px; font-size: 1.2em;
+      color:var(--gradient-1); background:linear-gradient(100deg,var(--gradient-1),var(--gradient-2)); -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;background-clip:text;
+      text-shadow:0 0 7px var(--gradient-2, #06B6D4, .07);
+      margin-bottom:0.2em;
+      margin-top:-0.2em
+    }
+    .pricing-list {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.81em;
+      margin:0.7em 0 1em 0; padding:0;
+      font-size: 1rem;
+    }
+    .pricing-list li {list-style:none; color:var(--muted);}
+    .pricing-feature {
+      font-weight:700; color:var(--primary);
+    }
+    .pricing-btn {
+      background:linear-gradient(90deg,var(--gradient-1),var(--gradient-2));
+      color:#fff; border:none; border-radius:1.3em;
+      font-weight:900; font-size:1rem; padding:0.6em 1.9em;
+      margin-top:0.77em;
+      cursor:pointer;transition:background 0.19s,transform 0.14s;
+      box-shadow: 0 2px 11px 0 var(--gradient-2, #06B6D4, 0.09);
+    }
+    .pricing-btn:hover {background:linear-gradient(-90deg,var(--gradient-2),var(--gradient-1));transform:scale(1.044);}
+    /* FAQ */
+    .faq-section {
+      margin:2.7rem auto 0 auto; max-width:770px;
+      background: linear-gradient(99deg, rgba(21,29,42,0.76) 72%, rgba(26,23,49,0.66) 100%);
+      border-radius:1.64em; padding:2.05rem 1.2rem 1.4rem 1.2rem;
+      box-shadow:0 5px 29px 0 rgba(89,77,210,0.08);
+      border: 1px solid rgba(115,120,150,0.09);
+    }
+    .faq-title {
+      font-size:1.25rem ; font-weight:800;
+      margin-bottom:1.2rem; color:var(--gradient-1);
+      background:linear-gradient(87deg, var(--gradient-1), var(--gradient-2));-webkit-background-clip: text;-webkit-text-fill-color:transparent; background-clip:text; letter-spacing:-0.8px;
+    }
+    .faq-list {margin:0;padding:0;list-style:none;}
+    .faq-item {
+      margin-bottom:1.1em;border-radius:1em;overflow:hidden;
+      background:rgba(35,37,53,0.81);
+      border:1.1px solid rgba(128,128,172,0.065);
+      box-shadow:0 1.3px 10px 0 rgba(59, 67, 144,0.05);
+      transition:box-shadow 0.14s;
+    }
+    .faq-item.open {box-shadow:0 2.8px 16px 0 var(--gradient-2, #06B6D4,0.07);}
+    .faq-question {
+      cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+      font-size:1.08em;font-weight:700;color:var(--primary);
+      padding:1.1em 1.2em 1em 1.2em;
+      transition:background 0.17s;
+      background: transparent;
+      user-select:none;
+    }
+    .faq-toggle {
+      transition: transform 0.27s;
+      color: var(--gradient-2);
+      font-size:1.1em;
+    }
+    .faq-item.open .faq-toggle { transform:rotate(90deg);}
+    .faq-answer {
+      max-height:0;overflow:hidden;color:var(--muted);font-size:0.99em;
+      padding:0 1.2em;
+      transition: max-height 0.23s cubic-bezier(.61,.16,.33,1), padding 0.18s;
+    }
+    .faq-item.open .faq-answer {max-height:500px;padding-bottom:1.1em;padding-top:.05em;}
+    /* CONTACT SECTION */
+    .contact-row {
+      display:flex;justify-content:center; gap:2.25rem; align-items:center; flex-wrap:wrap; margin-top:2rem;margin-bottom:0.5rem;
+    }
+    .contact-link {
+      color:var(--text); text-decoration:none;display:flex; align-items:center;gap:0.61em; font-weight:600; font-size:1rem;
+      border-radius: 1.3em;
+      padding: 0.53em 1.5em;
+      background: rgba(32,36,56,0.66);
+      border: 1.3px solid var(--border);
+      transition: background 0.11s, color 0.11s, box-shadow 0.14s;
+      margin-bottom:0.5em;
+    }
+    .contact-link:hover, .contact-link:focus {
+      background: linear-gradient(92deg,var(--gradient-1),var(--gradient-2));
+      color:#fff;
+      box-shadow: 0 0 12px var(--gradient-2, #09dee4, 0.11);
+    }
+    .contact-link svg {
+      width: 22px; height: 22px; display:inline-block; vertical-align:middle;
+    }
+    /* Floating Back to Top Button */
+    .back-to-top {
+      position:fixed;
+      bottom:2.2rem; right:2.3rem;
+      width:52px;height:52px;
+      background: linear-gradient(96deg, var(--gradient-1), var(--gradient-2));
+      border-radius:100%;
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-size:2em;box-shadow:0 3px 22px var(--gradient-2, #00c7c786, 0.13); cursor:pointer;
+      z-index:1001; opacity:0; pointer-events:none;transition: opacity 0.21s;
+      border: none; outline: none;
+    }
+    .back-to-top.show { opacity:0.93; pointer-events:all;}
+    .back-to-top:active { background:linear-gradient(-96deg,var(--gradient-2),var(--gradient-1));}
+    @media (max-width:800px) {.back-to-top{bottom:1.16rem;right:1.18rem;width:40px;height:40px;font-size:1.38em}}
+    /* FOOTER */
+    footer {
+      margin-top:3.8rem;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:transparent;padding:0.9rem 2vw 1.9rem 2vw;
+      position:relative;z-index:2;
+    }
+    .footer-divider {
+      width:95%;height:1.5px;margin-bottom:1.9rem;
+      background:linear-gradient(90deg,rgba(76,75,207,0.12) 15%,var(--gradient-1) 40%,var(--gradient-2) 60%,rgba(75,231,253,0.12) 95%);
+      animation: gradient-move 5.5s linear infinite alternate;
+      border:none; outline:none;
+      border-radius:2em;
+    }
+    @keyframes gradient-move {
+      0% {background-position:0%;}
+      100%{background-position:100%;}
+    }
+    .footer-logo {
+      display:flex;align-items:center;gap:0.9em;font-weight:900;font-size:1.25rem;
+      font-family:'Space Grotesk','Inter',sans-serif; letter-spacing:-2px;
+      color:var(--gradient-1);
+    }
+    .footer-logo svg { width:28px;height:28px;}
+    .footer-links {
+      display:flex;gap:2.1em;margin:1.2em 0 0.7em 0; flex-wrap:wrap;
+    }
+    .footer-link {
+      color:var(--muted);text-decoration:none;font-weight:600;font-size:1.01em;letter-spacing:0.02em;opacity:0.8;
+      transition:color 0.11s,opacity 0.1s;
+      padding:0.17em 0.8em;
+      border-radius:0.7em;
+    }
+    .footer-link:hover {color:#fff;opacity:1;background:linear-gradient(93deg,var(--gradient-1),var(--gradient-2));}
+    .footer-copyright {
+      margin-top:0.7em;font-size:.97em;color:var(--muted);font-weight:700;text-align:center;
+      opacity:0.7;letter-spacing:0.01em;
+      text-shadow:0 1px 6px #18388120;
+    }
+    /* Loader Animation */
+    #page-loader {
+      position:fixed;left:0;top:0;width:100vw;height:100vh;background:var(--bg);z-index:2999;
+      display:flex;align-items:center;justify-content:center;
+      transition:opacity 0.6s;
+      opacity:1;pointer-events:all;
+      flex-direction:column;
+    }
+    #page-loader.hide {
+      opacity:0;pointer-events:none;
+      transition:opacity 0.47s;
+    }
+    .loader {
+      width:54px;height:54px;display:flex;align-items:center;justify-content:center;position:relative;
+    }
+    .loader span {
+      background: linear-gradient(90deg,var(--gradient-1),var(--gradient-2));
+      border-radius:100%;display:block; margin:0 auto;
+      animation:loader-bounce 1.1s infinite ease-in-out;
+      width:19px; height:19px;
+      box-shadow:0 3px 22px var(--gradient-2, #06B6D4, 0.13);
+    }
+    @keyframes loader-bounce {
+      0% { transform:scale(1);}
+      20% { transform: scale(1.15);}
+      45% { transform: scale(0.94);}
+      80% { transform: scale(1.07);}
+      100% { transform:scale(1);}
+    }
+    .loader-text {
+      margin-top:1.8em;color:var(--muted);font-size:1.13em;font-weight:800;
+      letter-spacing:.01em;font-family:'Space Grotesk',sans-serif;
+      opacity:0.91;
+    }
+    /* Responsive grids + nice section spacing for mobile */
+    @media (max-width:650px){
+      .services-grid{grid-template-columns:1fr;}
+      .pricing-row{flex-direction:column;gap:1.24rem;}
+      .process-row{flex-direction:column;gap:1.19rem;}
+    }
+  </style>
+</head>
+<body>
+  <div class="gradient-bg"></div>
+  <!-- LOADER -->
+  <div id="page-loader"><div class="loader"><span></span></div><div class="loader-text">Loading RanginGFX...</div></div>
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="scroll-progress"></div>
+  <!-- NAVBAR -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <!-- RanginGFX Logo SVG -->
+      <svg viewBox="0 0 90 90" fill="none">
+        <circle cx="45" cy="45" r="40" fill="url(#b1)"/>
+        <path d="M30 47L44 25L60 47H47V65H41V47H30Z" fill="#fff" />
+        <defs><radialGradient id="b1" cx="50%" cy="50%" r="50%" fx="22%" fy="16%">
+          <stop stop-color="#7C3AED"/>
+          <stop offset="1" stop-color="#06B6D4"/>
+        </radialGradient></defs>
+      </svg> RanginGFX
+    </a>
+    <div class="nav-links" id="navlinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <!-- HERO SECTION -->
+  <header id="home">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-glass">
+      <div class="hero-premium-badge">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11.6"/><path d="M14 5v7l4 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Premium Digital Agency
+      </div>
+      <h1 class="hero-heading">Book Your Premium Digital Experience</h1>
+      <div class="hero-subheading">
+        Strategy-first branding, development & digital solutions built for modern businesses.
+      </div>
+      <div class="hero-cta-row">
+        <a href="#booking" class="btn">Book Consultation</a>
+        <a href="#services" class="btn" style="background:transparent;border:2.2px solid var(--gradient-2);color:var(--gradient-2);">View Services</a>
+      </div>
+      <div class="hero-stats-row">
+        <div class="hero-stat"><span class="count" data-count="300">0</span>+ Brands Helped</div>
+        <div class="hero-stat"><span class="count" data-count="98">0</span>% 5★ Reviews</div>
+        <div class="hero-stat"><span class="count" data-count="12">0</span> Yrs Experience</div>
+      </div>
+      <div class="hero-trust-bar">
+        <svg fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 13.5l2.5 2.5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Trusted by Startups, SaaS & E-commerce
+      </div>
+    </div>
+    <div class="scroll-indicator" title="Scroll for more">
+      <div class="mouse"><div class="scroll-dot"></div></div>
+    </div>
+  </header>
+  <main>
+    <!-- SERVICES SECTION -->
+    <section id="services">
+      <h2 style="text-align:center;font-size:2em;font-weight:900;background:linear-gradient(90deg,var(--gradient-1),var(--gradient-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1.2px;margin-bottom:0.2em;filter:drop-shadow(0 0 8px var(--gradient-2,.07));">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8" /><path d="M10 10l4.5-2.5M10 10V4M10 10l-4.5 2.5" /></svg></div>
+          <div class="service-title">Branding &amp; Identity</div>
+          <div class="service-desc">Craft a unique, memorable, and modern brand that stands out in your industry.</div>
+          <button class="service-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});">Book Now</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.2" y="2.2" width="15.6" height="15.6" rx="3"/><path d="M2.2 8h15.6"/><path d="M8 2.2v15.6"/></svg></div>
+          <div class="service-title">UI/UX Design</div>
+          <div class="service-desc">Premium interfaces & experiences that convert, engage, and delight users on any device.</div>
+          <button class="service-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});">Book Now</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.2" y="8" width="16" height="9" rx="3"/><path d="M10.2 11.6l2.2 2.2M7.8 13.8l2.4-2.2"/></svg></div>
+          <div class="service-title">Web Development</div>
+          <div class="service-desc">Lighting-fast, scalable websites & web apps trusted by leading startups worldwide.</div>
+          <button class="service-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});">Book Now</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="16" height="8" rx="2"/><path d="M6 6v-2a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div>
+          <div class="service-title">Shopify Solutions</div>
+          <div class="service-desc">Custom Shopify stores, themes, and CRO proven to increase sales for e-commerce brands.</div>
+          <button class="service-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});">Book Now</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="M6 7.7a5.065 5.065 0 005.9 4.7A5.065 5.065 0 0014 8V7.7M6 13.5v-3.7" /></svg></div>
+          <div class="service-title">WordPress Solutions</div>
+          <div class="service-desc">Stunning, secure, and high-converting WordPress sites, audience-engaging blogs, and more.</div>
+          <button class="service-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});">Book Now</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 2.2v11.6a3 3 0 01-3 3H6.2a3 3 0 01-3-3V2.2"/><path d="M10 7v9.8"/><path d="M2.2 7.8h15.6"/></svg></div>
+          <div class="service-title">SEO &amp; Marketing</div>
+          <div class="service-desc">Boost visibility, rankings & leads with modern SEO & digital marketing strategies.</div>
+          <button class="service-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});">Book Now</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.8" y="4" width="13.6" height="12" rx="2.5"/><path d="M16 8.2l2 2.8L16 14"/></svg></div>
+          <div class="service-title">Hosting &amp; Cloud Infrastructure</div>
+          <div class="service-desc">Rock-solid, scalable hosting & cloud handled by pros — from startups to large enterprise.</div>
+          <button class="service-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});">Book Now</button>
+        </div>
+      </div>
+    </section>
+    <!-- BOOKING FORM -->
+    <section id="booking" class="booking-form-section">
+      <div class="booking-form-title">Book a Consultation</div>
+      <form class="booking-form" action="https://formsubmit.co/contact@rangingfx.com" method="POST" target="_blank">
+        <input type="hidden" name="_subject" value="New Booking Inquiry - RanginGFX" />
+        <input type="hidden" name="_template" value="box" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" name="Full Name" id="name" required placeholder="Your Name" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" name="Email" id="email" required placeholder="name@email.com" autocomplete="email" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="whatsapp">WhatsApp Number</label>
+            <input type="tel" name="WhatsApp" id="whatsapp" pattern="^\+?[0-9\s\-()]{7,}" placeholder="+123457000" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" name="Company" id="company" placeholder="Company (optional)" autocomplete="organization" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="service">Service Type *</label>
+            <select name="Service" id="service" required>
+              <option value="">Select service</option>
+              <option>Branding & Identity</option>
+              <option>UI/UX Design</option>
+              <option>Web Development</option>
+              <option>Shopify Development</option>
+              <option>WordPress Development</option>
+              <option>SEO & Marketing</option>
+              <option>Hosting & Cloud Infrastructure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="budget">Budget Range *</label>
+            <select name="Budget" id="budget" required>
+              <option value="">Choose budget</option>
+              <option>&lt; $2,000</option>
+              <option>$2,000 - $5,000</option>
+              <option>$5,000 - $15,000</option>
+              <option>$15,000 - $50,000</option>
+              <option>$50,000+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group form-group-full">
+            <label for="details">Project Details *</label>
+            <textarea name="Details" id="details" required placeholder="Describe your project, timeline, and goals..." ></textarea>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Preferred Date</label>
+            <input type="date" name="Meeting Date" id="date" />
+          </div>
+          <div class="form-group">
+            <label for="time">Preferred Time</label>
+            <input type="time" name="Meeting Time" id="time" />
+          </div>
+        </div>
+        <button type="submit" class="form-btn">Send Booking</button>
+      </form>
+      <div class="booking-form-note">
+        Bookings powered by <a href="https://formsubmit.co/" target="_blank" rel="noopener" style="color:var(--gradient-2);text-decoration:underline;">FormSubmit</a> | or contact us via WhatsApp below.
+      </div>
+    </section>
+    <!-- PROCESS SECTION -->
+    <section id="process">
+      <h2 style="text-align:center;font-size:2em;font-weight:900;background:linear-gradient(90deg,var(--gradient-1),var(--gradient-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1.2px;margin-bottom:0.2em;filter:drop-shadow(0 0 8px var(--gradient-2,.07));">Our Process</h2>
+      <div class="process-row">
+        <div class="process-step">
+          <div class="process-icon"><svg width="23" height="23" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="11.5" cy="11.5" r="10"/><path d="M7 12h6.5V7" stroke-linecap="round"/></svg></div>
+          <div class="process-title">Discovery Call</div>
+          <div class="process-desc">Understanding your business needs & goals.</div>
+          <span class="process-connector"></span>
+        </div>
+        <div class="process-step">
+          <div class="process-icon"><svg width="23" height="23" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="3" y="7.5" width="17" height="8" rx="2"/><path d="M3 12l6-3 6 3"/></svg></div>
+          <div class="process-title">Strategy & Planning</div>
+          <div class="process-desc">Defining clear deliverables and a results-focused roadmap.</div>
+          <span class="process-connector"></span>
+        </div>
+        <div class="process-step">
+          <div class="process-icon"><svg width="23" height="23" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="4" y="4" width="15" height="15" rx="3"/><path d="M14.5 4.5L8 14.5"/></svg></div>
+          <div class="process-title">Design & Development</div>
+          <div class="process-desc">Bringing your solution to life with premium design & code.</div>
+          <span class="process-connector"></span>
+        </div>
+        <div class="process-step">
+          <div class="process-icon"><svg width="23" height="23" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="4" y="8" width="15" height="7" rx="2"/><path d="M11.5 11v4.5"/></svg></div>
+          <div class="process-title">Launch & Optimization</div>
+          <div class="process-desc">Result-driven launch and continuous optimization to maximize ROI.</div>
+        </div>
+      </div>
+    </section>
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials">
+      <h2 style="text-align:center;font-size:2em;font-weight:900;background:linear-gradient(90deg,var(--gradient-1),var(--gradient-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1.2px;margin-bottom:0.2em;filter:drop-shadow(0 0 8px var(--gradient-2,.07));">
+        Client Stories
+      </h2>
+      <div class="testimonials-row">
+        <div class="testimonial-card">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="client" class="testimonial-avatar" loading="lazy">
+          <div class="testimonial-content">“Professional execution and premium quality.”</div>
+          <div class="testimonial-client">- Alex H., SaaS Co-Founder</div>
+        </div>
+        <div class="testimonial-card">
+          <img src="https://randomuser.me/api/portraits/women/47.jpg" alt="client" class="testimonial-avatar" loading="lazy">
+          <div class="testimonial-content">“RanginGFX completely transformed our online presence.”</div>
+          <div class="testimonial-client">- Maria W., E-commerce Lead</div>
+        </div>
+        <div class="testimonial-card">
+          <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="client" class="testimonial-avatar" loading="lazy">
+          <div class="testimonial-content">“Fast, scalable, and conversion-focused.”</div>
+          <div class="testimonial-client">- Rahul P., Startup CTO</div>
+        </div>
+      </div>
+    </section>
+    <!-- PRICING SECTION -->
+    <section id="pricing">
+      <h2 style="text-align:center;font-size:2em;font-weight:900;background:linear-gradient(90deg,var(--gradient-1),var(--gradient-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1.2px;margin-bottom:0.2em;filter:drop-shadow(0 0 8px var(--gradient-2,.07));">
+        Pricing & Consultation
+      </h2>
+      <div class="pricing-row">
+        <div class="pricing-card">
+          <div class="pricing-title">Starter</div>
+          <ul class="pricing-list">
+            <li><span class="pricing-feature">Brand Foundations</span></li>
+            <li>Landing/Portfolio Site</li>
+            <li>Email Support</li>
+            <li>Delivery: 2-3 weeks</li>
+          </ul>
+          <button class="pricing-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Starter</button>
+        </div>
+        <div class="pricing-card" style="border:2.5px solid var(--primary); box-shadow: 0 5px 30px 0 var(--gradient-2, #06B6D4,0.13)">
+          <div class="pricing-title">Growth</div>
+          <ul class="pricing-list">
+            <li><span class="pricing-feature">UI/UX & Web Development</span></li>
+            <li>Shopify/WordPress Store</li>
+            <li>Initial SEO Setup</li>
+            <li>Support & Guidance</li>
+            <li>Delivery: 3-6 weeks</li>
+          </ul>
+          <button class="pricing-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Growth</button>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-title">Premium</div>
+          <ul class="pricing-list">
+            <li><span class="pricing-feature">Full-Stack Digital Solutions</span></li>
+            <li>E-commerce + SaaS</li>
+            <li>Cloud Infrastructure Setup</li>
+            <li>Consulting & Marketing Strategy</li>
+            <li>Delivery: 5+ weeks</li>
+          </ul>
+          <button class="pricing-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Premium</button>
+        </div>
+      </div>
+    </section>
+    <!-- FAQ SECTION -->
+    <section class="faq-section" id="faq">
+      <div class="faq-title">Frequently Asked Questions</div>
+      <ul class="faq-list">
+        <li class="faq-item">
+          <div class="faq-question">
+            How fast can you launch my website?
+            <span class="faq-toggle">&gt;</span>
+          </div>
+          <div class="faq-answer">Most branding and landing sites launch in 2-3 weeks. E-commerce and custom development takes 3-6+ weeks depending on scope.</div>
+        </li>
+        <li class="faq-item">
+          <div class="faq-question">
+            How do bookings and consultations work?
+            <span class="faq-toggle">&gt;</span>
+          </div>
+          <div class="faq-answer">Fill out our form and we’ll be in touch within 1 business day to schedule a video call. All bookings are private and confidential.</div>
+        </li>
+        <li class="faq-item">
+          <div class="faq-question">
+            Which industries do you work with?
+            <span class="faq-toggle">&gt;</span>
+          </div>
+          <div class="faq-answer">We specialize in SaaS, startups, e-commerce, agencies, and scaling brands, but also work with enterprises and emerging sectors.</div>
+        </li>
+        <li class="faq-item">
+          <div class="faq-question">
+            Can I reach out directly on WhatsApp?
+            <span class="faq-toggle">&gt;</span>
+          </div>
+          <div class="faq-answer">Yes. Use the WhatsApp button below or message <b>@rangingfx</b> and we’ll respond ASAP!</div>
+        </li>
+      </ul>
+    </section>
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <h2 style="text-align:center;font-size:2em;font-weight:900;background:linear-gradient(90deg,var(--gradient-1),var(--gradient-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1.2px;margin-bottom:0.2em;filter:drop-shadow(0 0 8px var(--gradient-2,.07));">
+        Contact RanginGFX
+      </h2>
+      <div class="contact-row">
+        <a class="contact-link" href="mailto:contact@rangingfx.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 6.5L12 14l10-7.5"/></svg>
+          Email
+        </a>
+        <a class="contact-link" href="https://wa.me/1234567890" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="2.8" width="18" height="18" rx="4"/><path d="M12 7v4l2.5 2.5"/></svg>
+          WhatsApp
+        </a>
+        <a class="contact-link" href="https://rangingfx.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c4.97 0 9 4.03 9 9 0 4.97-4.03 9-9 9-4.97 0-9-4.03-9-9 0-4.97 4.03-9 9-9z"/></svg>
+          Website
+        </a>
+        <a class="contact-link" href="https://facebook.com/rangingfx" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15.5 10.5H13.5V9.25C13.5 8.7 14 8.25 14.5 8.25H15.5V6h-2a2.5 2.5 0 00-2.5 2.5v2H8.5v2.5h2v6h3v-6h2.5l.5-2.5z"/></svg>
+        </a>
+        <a class="contact-link" href="https://tiktok.com/@rangingfx" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="7"/><path d="M17 8.5V13a4 4 0 11-8 0V7.5M12 20v-6"/></svg>
+        </a>
+        <a class="contact-link" href="https://linkedin.com/company/rangingfx" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="7"/><path d="M8.5 12V9m0 0V7m7 5v-1.5M8.5 14v4.5"/></svg>
+        </a>
+      </div>
+      <div style="text-align:center;background:transparent;color:var(--muted);font-size:.92em;font-weight:700;margin-top:.44em;">Social: @rangingfx</div>
+    </section>
+  </main>
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 22 22" stroke="currentColor" fill="none" stroke-width="2.2"><path d="M11 17V5M5 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-divider"></div>
+    <div class="footer-logo">
+      <svg viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="13" fill="url(#b2)" />
+        <path d="M9 15L14 7L19 15H15.5V21H12.5V15H9Z" fill="#fff" />
+        <defs><radialGradient id="b2" cx="50%" cy="50%" r="50%" fx="18%" fy="12%">
+          <stop stop-color="#7C3AED"/><stop offset="1" stop-color="#06B6D4"/>
+        </radialGradient></defs>
+      </svg> RanginGFX
+    </div>
+    <div class="footer-links">
+      <a href="#home" class="footer-link">Home</a>
+      <a href="#services" class="footer-link">Services</a>
+      <a href="#process" class="footer-link">Process</a>
+      <a href="#pricing" class="footer-link">Pricing</a>
+      <a href="#testimonials" class="footer-link">Testimonials</a>
+      <a href="#contact" class="footer-link">Contact</a>
+    </div>
+    <div class="footer-copyright">
+      © RanginGFX — Crafted for brands that want to stand out.
+    </div>
+  </footer>
+  <script>
+    // Loader
+    window.addEventListener('DOMContentLoaded',()=>{
+      setTimeout(()=>{
+        document.getElementById("page-loader").classList.add('hide');
+      },600);
+    });
+    // Navbar Hamburger
+    const hamburger = document.getElementById('nav-hamburger');
+    const navlinks = document.getElementById('navlinks');
+    hamburger.onclick = () => navlinks.classList.toggle('open');
+    hamburger.onkeydown = e => { if(e.key==='Enter'){ navlinks.classList.toggle('open'); }};
+    // Close mobile menu on click
+    Array.from(navlinks.querySelectorAll('a')).forEach(link => link.onclick = ()=>navlinks.classList.remove('open'));
+    // Scroll Progress Bar
+    window.onscroll = function(){ 
+      let scrolled = window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+      document.getElementById('scroll-progress').style.width = `${scrolled}%`; 
+      // Back to top logic
+      document.getElementById('backToTop').classList[window.scrollY>250?'add':'remove']('show');
+    };
+    // Smooth scroll nav
+    document.querySelectorAll('.nav-links a, .footer-link').forEach(a=>{
+      a.onclick = function(e){
+        if(this.hash){
+          e.preventDefault();
+          document.querySelector(this.hash).scrollIntoView({behavior:'smooth'});
+        }
+      };
+    });
+    // Animate counters (Hero)
+    function animateCount(el, to) {
+      let c = 0, rate = Math.ceil(to/40), intv = setInterval(()=>{
+        c += rate; if(c>=to) {c=to; clearInterval(intv);}
+        el.textContent = c;
+      },28);
+    }
+    document.querySelectorAll('.hero-stat .count').forEach(el => animateCount(el, +el.dataset.count));
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(q=>{
+      q.onclick = function(){
+        q.parentNode.classList.toggle('open');
+        document.querySelectorAll('.faq-item').forEach(item=>{if(item!==q.parentNode)item.classList.remove('open')});
+      };
+    });
+    // Back to Top
+    document.getElementById('backToTop').onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
+    // A11y: close nav on outside click (mobile)
+    document.body.addEventListener('click',e=>{
+      if(navlinks.classList.contains('open') && !navlinks.contains(e.target) && e.target!==hamburger) navlinks.classList.remove('open');
+    });
+    // Form Submit Confirmation (fake, since out of page)
+    // Could optionally intercept and animate success state here
+  </script>
+</body>
+</html>
